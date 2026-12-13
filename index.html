@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrazoCheck</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <button id="alternarTema" type="button" aria-label="Ativar tema claro">
+                <svg id="iconeSol" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2
+        M5 5l2 2 M17 17l2 2 M5 19l2 -2 M17 7l2 -2" />
+                </svg>
+
+                <svg id="iconeLua" viewBox="0 0 24 24">
+                    <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+        9 9 0 1 0 20.9 13.35Z" />
+                </svg>
+            </button>
+
+            <h1>PrazoCheck</h1>
+            <p>Verifique seus prazos em segundos.</p>
+        </header>
+
+        <section class="calculadora">
+
+            <label for="dataInicial">Data inicial</label>
+            <input type="date" id="dataInicial">
+
+            <label for="dataComparacao">Data de comparação</label>
+            <input type="date" id="dataComparacao">
+
+            <label for="periodo">Período em dias corridos</label>
+
+            <select id="periodo">
+                <option value="30">30 dias</option>
+                <option value="60">60 dias</option>
+                <option value="90" selected>90 dias</option>
+                <option value="180">180 dias</option>
+                <option value="365">365 dias</option>
+                <option value="personalizado">Personalizado</option>
+            </select>
+
+            <input type="number" id="periodoPersonalizado" min="1" placeholder="Quantidade de dias"             aria-label="Quantidade personalizada de dias" hidden>
+            <button id="verificar">Verificar prazo</button>
+
+
+            <div id="resultado" aria-live="polite"></div>
+
+            <button id="limpar">Nova consulta</button>
+
+        </section>
+
+        <footer>
+            <p>PrazoCheck - Simples, rápido e gratuito.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

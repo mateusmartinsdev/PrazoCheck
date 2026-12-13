@@ -1,0 +1,253 @@
+:root {
+
+    --fundo: #12161c;
+    --painel: #1e252e;
+    --texto: #e2e8f0;
+    --texto-secundario: #a0aec0;
+    --principal: #93b4dc;
+    --borda: #394553;
+    --sucesso: #91c9ac;
+    --aviso: #dfbd87;
+    --erro: #d99a9a;
+}
+
+body.tema-claro {
+    --fundo: #dedfe2;
+    --painel: #ebedef;
+    --texto: #30343b;
+    --texto-secundario: #626872;
+    --principal: #535e70;
+    --borda: #b8bec7;
+    --sucesso: #37654c;
+    --aviso: #805a25;
+    --erro: #a34444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+}
+
+header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: var(--principal);
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.calculadora {
+    background-color: var(--painel);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--borda);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--principal);
+    outline-offset: 2px;
+    border-color: var(--principal);
+}
+
+button {
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+}
+
+#verificar {
+    background-color: var(--principal);
+    color: var(--fundo);
+    border: none;
+}
+
+#limpar {
+    background-color: transparent;
+    color: var(--texto-secundario);
+    border: 1px solid var(--borda);
+}
+
+#verificar:hover {
+    opacity: 0.85;
+}
+
+#limpar:hover {
+    background-color: var(--borda);
+    color: var(--texto);
+}
+
+footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+#resultado {
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+}
+
+#resultado:empty {
+    display: none;
+}
+
+#resultado.sucesso {
+    color: var(--sucesso);
+    border-color: var(--sucesso);
+}
+
+#resultado.aviso {
+    color: var(--aviso);
+    border-color: var(--aviso);
+}
+
+#resultado.erro {
+    color: var(--erro);
+    border-color: var(--erro);
+}
+
+#alternarTema {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+body.tema-claro input,
+body.tema-claro select {
+    color-scheme: light;
+}
+
+#alternarTema svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
+}
+
+#alternarTema #iconeLua {
+    display: none;
+}
+
+body.tema-claro #alternarTema #iconeSol {
+    display: none;
+}
+
+body.tema-claro #alternarTema #iconeLua {
+    display: block;
+}
+
+body,
+.calculadora,
+input,
+select,
+button,
+#resultado,
+header h1,
+header p,
+footer {
+    transition: background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--principal);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .calculadora {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    #alternarTema {
+        padding: 6px;
+    }
+
+    #alternarTema svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    input,
+    select {
+        font-size: 16px;
+        min-width: 0;
+    }
+
+}
